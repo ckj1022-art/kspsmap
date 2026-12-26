@@ -1,0 +1,9 @@
+{
+  "name": "kspsmap",
+  "private": true,
+  "scripts": {
+    "build": "esbuild main.js --bundle --minify --loader:.png=dataurl --loader:.webp=dataurl --outfile=../app.js"
+  },
+  "dependencies": { "three": "0.180.0", "three-mesh-bvh": "0.10.1" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
