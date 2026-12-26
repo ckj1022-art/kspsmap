@@ -1,0 +1,34 @@
+:host{position:fixed;inset:0;z-index:9999;overflow:auto;color:#244a40;font:600 16px system-ui,sans-serif;letter-spacing:.025em}
+*{box-sizing:border-box}main{min-height:100%;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 13% 20%,#fff9be 0 4%,transparent 4.2%),linear-gradient(#9ee4e8,#ebfbdf 60%,#76d6ca 60%);padding:30px}
+.water,.cloud{position:absolute;z-index:-1}
+.water{bottom:0;width:100%;height:40%;background:radial-gradient(ellipse at 50% 50%,#ffffff55 0 6%,transparent 7%) 0 0/143px 34px,linear-gradient(#86ded2,#40bfb9 63%,#ffe6aa 64%)}
+.cloud{top:18%;left:5%;width:138px;height:26px;border-radius:50px;background:#fffdf0;opacity:.9}
+.cloud:after,.cloud:before{content:'';position:absolute;bottom:0;left:30px;background:inherit;width:60px;height:56px;border-radius:50%}
+.cloud:after{left:73px;width:44px;height:40px}.small{left:82%;top:10%;transform:scale(.7)}
+section{position:relative;display:grid;align-items:center;grid-template-columns:1fr 410px;width:min(940px,100%);gap:4%}
+.stage{position:relative;height:min(78vh,610px);min-height:450px;display:flex;align-items:center;flex-direction:column}
+.brand{display:flex;gap:14px;align-items:center;font-size:28px;letter-spacing:.14em;color:#126458}
+i{display:block;background:#ffac29;width:32px;height:31px;border-radius:48%;position:relative;box-shadow:inset -4px -5px #f89021}
+i:after{content:'';position:absolute;left:14px;top:-8px;background:#288467;width:20px;height:10px;border-radius:100% 0;transform:rotate(12deg)}
+canvas{width:100%;height:82%;position:absolute;bottom:8%;touch-action:none;cursor:grab}
+.pod{position:absolute;bottom:6%;width:84%;height:16%;border-radius:50%;background:radial-gradient(ellipse,#8db95b 0 28%,#b7db68 30% 68%,#9cc759 69%);box-shadow:0 9px #7cb857,0 22px #e4ae62,0 29px #359e994d}
+.turn{position:absolute;bottom:-5%;display:flex;align-items:center;gap:14px;color:#245950;font-size:14px}
+button{cursor:pointer;font:inherit;color:inherit;border:0;border-radius:30px;background:#fffdf1;touch-action:manipulation}
+button:hover{filter:brightness(.96)}button:active{transform:scale(.96)}button:focus-visible{outline:3px solid #e78829}
+.turn button,.row button{width:40px;height:40px;font-size:25px;line-height:1}
+article{background:#fffdf1;padding:32px;border-radius:34px;box-shadow:0 8px #e8d9b4,0 15px 35px #235e4e25}
+header,.row,.row div,.palette{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:23px;margin:0}header{margin-bottom:20px;gap:10px}.lead{margin:5px 0 0;font-size:13px;color:#6a8279;font-weight:500}
+#random{background:#ffdf8c;padding:10px 14px;font-size:14px;color:#704115}
+.row,.palette{margin:12px 0;gap:10px}label{min-width:50px;color:#527269}
+.row div{flex:1;background:#edf3e6;border-radius:32px;padding:4px}.row button{color:#257867}
+.palette{padding:4px 8px 4px 0}.palette button{width:28px;height:28px;border:2px solid #fffdf1}.palette [aria-pressed=true]{outline:3px solid #e8a632}
+#go{background:#147765;color:white;width:100%;padding:15px;margin-top:12px;box-shadow:0 5px #095448;font-size:18px}#go:disabled{opacity:.65}
+@media(max-width:760px){main{padding:10px 14px 20px;align-content:center}section{display:block;max-width:410px}.stage{min-height:0;height:clamp(260px,43svh,440px)}.brand{font-size:19px}.brand i{transform:scale(.73)}.pod{bottom:5%;width:65%}.turn{bottom:23%;width:96%;justify-content:space-between}.turn span{display:none}article{padding:17px 20px;border-radius:26px}header{margin-bottom:8px}h1{font-size:19px}.row,.palette{margin:6px 0;gap:6px}.row button{width:34px;height:34px}.palette button{width:25px;height:25px}#go{padding:11px;margin-top:5px}.cloud{transform:scale(.5);left:-10%;top:13%}.water{height:65%}canvas{height:81%;bottom:7%}}
+
+.who{display:flex;align-items:center;gap:10px;margin:0 0 14px}.who label{min-width:50px}
+.who input{flex:1;min-width:0;border:0;border-radius:32px;background:#edf3e6;padding:11px 18px;font:inherit;color:#244a40;outline:0}
+.who input:focus{background:#e2eddb;box-shadow:inset 0 0 0 3px #f0b44c}.who input::placeholder{color:#8ea79e;font-weight:500}
+#skip{width:100%;margin-top:10px;padding:9px;background:transparent;color:#527269;font-size:15px}#skip:hover{background:#edf3e6}
+[hidden]{display:none!important}
+@media(max-width:760px){.who{margin:0 0 6px}.who input{padding:8px 14px}.lead{display:none}#skip{margin-top:4px;padding:6px}}
