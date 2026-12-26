@@ -40,6 +40,11 @@ export class CampusMap{
   this.hn=false;this.plan=false;this.mm=false;for(const g of o.mep.labels()){const e=document.createElement('span');e.className='lm';e.textContent=g.n;L.append(e);this.lab.push({e,m:g,p:new THREE.Vector3(g.p[0],g.p[1]+.4,g.p[2]),pr:2})}
   this.bind();this.ui()}
  fit(b,p,yaw){if(this.plan)p=Math.PI/2;if(!this.plan&&innerWidth<innerHeight&&b[1]-b[0]>200)b=[-160,110,-84,b[3]];const cx=(b[0]+b[1])/2,cz=(b[2]+b[3])/2,hx=(b[1]-b[0])/2,hz=(b[3]-b[2])/2,a=innerWidth/innerHeight,v=Math.tan(this.cam.fov*Math.PI/360),s=Math.abs(Math.sin(yaw)),c=Math.abs(Math.cos(yaw)),w=hx*c+hz*s,h=(hx*s+hz*c)*Math.sin(p)+5*Math.cos(p);return{x:cx,z:cz,d:Math.max(w/(v*a),h/v/(this.plan?(innerWidth>innerHeight?.86:.74):this.S.length?.78:.66))*(this.S.length||innerWidth>innerHeight?1.16:1.02)+6}}
+ // 一打開：校園放到最大（維持斜看的角度，四邊可以留一點空白）；按「全校」才縮小看整塊底板
+ fill(){const t=this.t,W=innerWidth,H=innerHeight,q=new THREE.PerspectiveCamera(this.cam.fov,W/H,1,3000),v=new THREE.Vector3(),L=W>H,B=L?[-139,74,-62,140]:[-98,60,-62,140],pb=Math.max(90,this.panel.getBoundingClientRect().height+16),r=[8,W-8,L?14:104,H-pb],f=Math.cos(t.p);
+  for(let d=110;d<460;d+=5){let b=null,bd=1e9;for(let z=-40;z<=110;z+=5){const x=(B[0]+B[1])/2;q.position.set(x+Math.sin(t.yaw)*f*d,Math.sin(t.p)*d,z+Math.cos(t.yaw)*f*d);q.lookAt(x,0,z);q.setViewOffset(W,H,0,H*.115,W,H);q.updateMatrixWorld();let a=9e9,c=-9e9,e=9e9,g=-9e9;for(const px of[B[0],B[1]])for(const pz of[B[2],B[3]]){v.set(px,3,pz).project(q);const sx=(v.x+1)/2*W,sy=(1-v.y)/2*H;a=Math.min(a,sx);c=Math.max(c,sx);e=Math.min(e,sy);g=Math.max(g,sy)}
+    const m=Math.abs((e-r[2])-(r[3]-g));if(m<bd){bd=m;b=[x,z,a>=r[0]&&c<=r[1]&&e>=r[2]-6&&g<=r[3]+6]}}
+   if(b&&b[2]){Object.assign(t,{d,x:b[0],z:b[1],y:0});return true}}return false}
  // 選棟、選樓層都只平移遠近，不轉角度
  union(){const S=this.S;if(!S.length)return[-172,126,-92,156];const q=i=>S.map(b=>b.b[i]);return[Math.min(...q(0)),Math.max(...q(1)),Math.min(...q(2)),Math.max(...q(3))]}
  go2(){const t=this.t;if(this.plan){const b=turned({fl:this.fl,sel:S0(this)},t.yaw),v=Math.tan(this.cam.fov*Math.PI/360),L=innerWidth>innerHeight;t.x=b[4];t.z=b[5];t.d=Math.max((b[1]-b[0])/2/(v*innerWidth/innerHeight)*1.08,(b[3]-b[2])/2/v/(L?.8:.74))+3;t.y=2;return}const f=this.fit(this.union(),t.p,t.yaw);Object.assign(t,f,{y:this.fl?this.yf():this.S.length?Math.max(...this.S.map(b=>b.h))*.35:2})}
@@ -72,7 +77,7 @@ export class CampusMap{
   if(fo!==null)for(const b of P.querySelectorAll('button'))if(b.textContent===fo){b.focus({preventScroll:true});break}}
  // 選取的底色滑過去（多選時各自上色）
  glide(box,k){const L=box.querySelectorAll('.on');this.th??={};if(L.length!==1){this.th[k]=null;return}const a=L[0],t=document.createElement('i'),w=a.offsetWidth;if(!w)return;t.className='th';t.style.cssText=`left:${a.offsetLeft}px;top:${a.offsetTop}px;width:${w}px;height:${a.offsetHeight}px`;box.classList.add('gl');box.prepend(t);const o=this.th[k];this.th[k]=[a.offsetLeft,w];if(o&&!CALM&&(o[0]!==a.offsetLeft||o[1]!==w))t.animate([{left:o[0]+'px',width:o[1]+'px'},{left:a.offsetLeft+'px',width:w+'px'}],{duration:320,easing:'cubic-bezier(.3,.9,.3,1)'})}
- open(){this.on=true;if(this.mm)this.ghost(true);this.go2();const d=this.t;Object.assign(this.c,d,{d:d.d*1.3});this.apply();this.ui()}
+ open(){this.on=true;if(this.mm)this.ghost(true);if(this.S.length||this.fl||this.plan||this.mm||!this.fill())this.go2();const d=this.t;Object.assign(this.c,d,{d:d.d*(this.S.length||this.plan?1.3:1.08)});this.apply();this.ui()}
  close(){this.on=false;this.ghost(false);this.apply();for(const l of this.lab)l.e.hidden=true}
  bind(){const el=this.el,A=new Map();let mv=0,g=null,tw=0,rot=false;const pan=(dx,dy)=>{const k=this.t.d*Math.tan(this.cam.fov*Math.PI/360)*2/innerHeight,s=Math.sin(this.c.yaw),c=Math.cos(this.c.yaw),v=this.plan?dy:dy/Math.max(.45,Math.sin(this.c.p));this.t.x-=(dx*c+v*s)*k;this.t.z-=(-dx*s+v*c)*k;this.t.x=Math.max(-185,Math.min(150,this.t.x));this.t.z=Math.max(-130,Math.min(150,this.t.z))};
   const lim=()=>{this.t.d=Math.max(12,Math.min(innerWidth<innerHeight?760:430,this.t.d));this.t.p=Math.max(.25,Math.min(1.5,this.t.p))};
