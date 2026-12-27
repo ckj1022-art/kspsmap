@@ -18,7 +18,7 @@ export async function load(L,S,coarse){const g=await PK(L,'plants.glb');g.scene.
  for(const k in by){const tree=TREE.has(k),n=by[k].length,I=by[k].map(([x,z,h,y])=>{const s=h*(tree?.86+rn()*.3:.85+rn()*.35),m=new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),rn()*6.283),new THREE.Vector3(s,s*(.93+rn()*.16),s));if(tree)trunks.push([x,z,(k==='檸檬桉'?.42:.17)*s,y]);
    const c=new THREE.Color().setHSL(0,0,1);c.setRGB(.93+rn()*.12,.93+rn()*.12,.9+rn()*.12);return{x,z,y,m,c}});
   const lod=[0,1].map(l=>{const o=src[k+'_'+l],q=new THREE.InstancedMesh(o.geometry,M,n);q.frustumCulled=false;q.castShadow=l===0||tree;q.receiveShadow=true;q.count=0;q.setColorAt(0,I[0].c);G.add(q);return{q,b:o.matrixWorld.clone()}});
-  kinds.push({I,lod,tree,tall:k==='檸檬桉',near:(k==='檸檬桉'?75:tree?30:15)*(coarse?.6:1),far:(k==='檸檬桉'?420:tree?170:55)*(coarse?.65:1)})}
+  kinds.push({I,lod,tree,tall:k==='檸檬桉',near:(k==='檸檬桉'?46:tree?30:15)*(coarse?.6:1),far:(k==='檸檬桉'?420:tree?170:55)*(coarse?.65:1)})}
  G.visible=seen;S.add(G);G.userData.ok=1}
 const last=new THREE.Vector4(1e9),fr=new THREE.Frustum(),pm=new THREE.Matrix4(),sp=new THREE.Sphere(),t=new THREE.Matrix4();
 export function update(cam,P,yaw,force){if(!seen||!G.userData.ok)return false;const c=cam.position;if(!force&&Math.hypot(c.x-last.x,c.z-last.y)<1&&Math.abs(yaw-last.z)<.12)return false;last.set(c.x,c.z,yaw,0);

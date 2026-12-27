@@ -7,7 +7,7 @@ export const ready=()=>!!D;
 export async function load(u='plan.json'){return L0??=(async()=>D=prep(await(await fetch(u)).json()))().catch(e=>{L0=null;throw e})}
 function path(G){const p=new Path2D();for(const g of G)for(const r of g){for(let i=0;i<r.length;i+=2)i?p.lineTo(r[i],r[i+1]):p.moveTo(r[0],r[1]);p.closePath()}return p}
 function prep(d){for(const f of Object.values(d.f)){f.P={fl:path(f.fl),w:path(f.w),rl:path(f.rl),fu:path(f.fu),st:path(f.st.map(s=>[s]))};const g=new Path2D();for(const a of f.gl){g.moveTo(a[0],a[1]);g.lineTo(a[2],a[3])}f.P.gl=g;f.R=f.r.map(r=>({n:r[0],t:r[1],A:r[2],x:r[2][0]/100,z:r[2][1]/100,p:r[3].length?path(r[3]):null}))}
- const s=d.s;s.pts=[];for(const g of s.slab)for(let i=0;i<g[0].length;i+=2)s.pts.push([g[0][i]/100,g[0][i+1]/100]);for(const k of['slab','pave','road','track','field','water','tree','o'])s[k]=path(s[k]);s.b=s.b.map(([k,g])=>[k,path(g)]);return d}
+ const s=d.s;s.pts=[];for(const g of s.slab)for(let i=0;i<g[0].length;i+=2)s.pts.push([g[0][i]/100,g[0][i+1]/100]);s.pts.push([-192,-212],[104,-212]);s.fld=(s.fld||[]).map(([g,k])=>[path([[g]]),k]);s.rx=(s.rx||[]).map(g=>path([[g]]));for(const k of['ext','slab','pave','road','track','field','water','tree','o'])s[k]=path(s[k]);s.b=s.b.map(([k,g])=>[k,path(g)]);return d}
 function text(c,L,x,y,px,col,halo){c.font=`600 ${px}px ${F}`;c.textAlign='center';c.textBaseline='middle';L.forEach((t,i)=>{const yy=y+(i-(L.length-1)/2)*px*1.2;if(halo){c.lineWidth=px*.28;c.lineJoin='round';c.strokeStyle=halo;c.strokeText(t,x,yy)}c.fillStyle=col;c.fillText(t,x,yy)})}
 // 房間名：位置、拆行、最大字級先在建圖時算好（公尺）；同類房間用同一個字級，太小就不寫（顏色和圖例會說明）
 function rooms(c,Rs,Q,s,cap,min,yaw){const ix=a=>((Math.round(a/Math.PI*12)%12)+12)%12*4,go=(i,R,rot,last)=>{const g={},z=[],no=[];
@@ -17,7 +17,7 @@ function rooms(c,Rs,Q,s,cap,min,yaw){const ix=a=>((Math.round(a/Math.PI*12)%12)+
  // 先試正放；斜角度放不下的，改成順著房間的方向寫
  const q=Math.round(yaw/(Math.PI/2))*Math.PI/2,d=yaw-q,no=go(ix(yaw),Rs,0,Math.abs(d)>.06);if(no.length&&Math.abs(d)>.06)go(ix(q),no,d)}
 const NM=[['操場',-103.5,-31,1.5],['櫻花園',-81.7,41.7,.9],['停車場',-88,85.5,.9],['露營區',-93,124,1],['籃球場',-44.6,122,1],['噴水池',-20.5,74.5,.8,7.6],['遊樂場',19,77,.9],['警衛室',-1.4,103.3,.8,-5.8],['停車場',4,119.4,.9],['半圓劇場',-18.3,29,1],['候車亭',37.4,58.5,.75]],
- RD=[['伯玉路',-161.6,30,-1.4,1.05],['經武路',105.8,34,1.33,1.05],['瓊義路',84,143.6,0,1.05],['U 型車道',45.9,100,-Math.PI/2,.8],['景觀階梯',35.8,102,-Math.PI/2,.8]],
+ RD=[['伯玉路',-161.6,30,-1.4,1.05],['經武路',95.8,34,1.33,1.05],['瓊義路',84,143.6,0,1.05],['瓊徑路',-40,-167,-.17,1.05],['U 型車道',45.9,100,-Math.PI/2,.8],['景觀階梯',35.8,102,-Math.PI/2,.8]],
  // 最後一欄 1＝直書（南北向的長條校舍）
  BN=[['光電球場',-106.7,13.4,2],['中高年級教室',-33.6,-23,1],['低年級教室',-3.6,-18.5,1],['圖書室',-49.6,7,0],['穿堂',-20,8.2,0],['教師辦公室',8.5,8.8,0],['幼兒園',36.6,-15,1],['禮堂',52,32,0],['中棟大樓',-20,49.5,2],['舊活動中心',-86.7,66.2,0]];
 // 選棟時的裁切範圍（公尺）：沿著牆切，不會把隔壁的房間切一半
@@ -26,7 +26,7 @@ const clip=b=>CL[b.k]||[[b.b[0],b.b[2]],[b.b[1],b.b[2]],[b.b[1],b.b[3]],[b.b[0],
 // v：{x,z 中心（公尺）, s 每公尺像素, ox,oy 畫面中心}
 export function draw(c,W,H,v,o){const{x,z,s,ox=W/2,oy=H/2,yaw=0}=v,co=Math.cos(yaw),si=Math.sin(yaw),Q=(a,b)=>[ox+((a-x)*co-(b-z)*si)*s,oy+((a-x)*si+(b-z)*co)*s],up=a=>{a%=Math.PI;if(a>Math.PI/2+.02)a-=Math.PI;if(a<=-Math.PI/2+.02)a+=Math.PI;return a},k=s/100,q=o.dpr||1;const T=()=>c.setTransform(k*co,k*si,-k*si,k*co,ox-(x*co-z*si)*s,oy-(x*si+z*co)*s),I=()=>c.setTransform(1,0,0,1,0,0),px=n=>n*q/k;
  I();c.globalAlpha=1;c.fillStyle='#fff';if(!o.keep)c.fillRect(0,0,W,H);if(!D)return;
- if(!o.fl){const S=D.s;T();c.fillStyle='#eaf2df';c.fill(S.slab,'evenodd');c.fillStyle='#f2ece0';c.fill(S.pave,'evenodd');c.fillStyle='#cfd5da';c.fill(S.road,'evenodd');c.fillStyle='#e8a78f';c.fill(S.track,'evenodd');c.fillStyle='#cbe5ae';c.fill(S.field,'evenodd');c.fillStyle='#bcd9a2';c.fill(S.tree,'evenodd');c.fillStyle='#93cfe8';c.fill(S.water,'evenodd');c.fillStyle='#6d8296';c.fill(S.o,'evenodd');
+ if(!o.fl){const S=D.s;T();c.fillStyle='#eaf2df';c.fill(S.ext);for(const[g,k]of S.fld){c.fillStyle=k;c.fill(g)}c.fillStyle='#eaf2df';c.fill(S.slab,'evenodd');c.fillStyle='#f2ece0';c.fill(S.pave,'evenodd');c.fillStyle='#cfd5da';c.fill(S.road,'evenodd');for(const g of S.rx)c.fill(g);c.fillStyle='#e8a78f';c.fill(S.track,'evenodd');c.fillStyle='#cbe5ae';c.fill(S.field,'evenodd');c.fillStyle='#bcd9a2';c.fill(S.tree,'evenodd');c.fillStyle='#93cfe8';c.fill(S.water,'evenodd');c.fillStyle='#6d8296';c.fill(S.o,'evenodd');
   const on=o.sel||[];for(const[n,p]of S.b){c.fillStyle=n==='court'?'#5a86b4':'#4b6076';c.fill(p,'evenodd')}
   if(o.names!==false){I();const u=o.cap||26*q,mn=o.min||10*q,fs=m=>Math.min(u,4.6*s)*m;for(const[n,a,b,m,dy=0]of NM){const w=fs(m);if(w<mn*.8)continue;const p=Q(a,b);text(c,[n],p[0],p[1]+dy*s,w,'#3f5245')}
    for(const[n,a,b,r,m]of RD){const w=fs(m);if(w<mn*.8)continue;c.save();c.translate(...Q(a,b));c.rotate(up(r+yaw));text(c,[n],0,0,w,/階梯/.test(n)?'#6a5c45':'#55616c');c.restore()}
